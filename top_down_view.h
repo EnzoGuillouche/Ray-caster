@@ -50,8 +50,8 @@ void displayTopDownWall(SDL_Renderer *renderer)
     for (int i = 0; i < NUM_WALLS; i++)
     {
         SDL_FRect rect = (SDL_FRect){
-            walls[i].x - CELL_SIZE / 2.0f,
-            walls[i].y - CELL_SIZE / 2.0f,
+            walls[i].x,
+            walls[i].y,
             CELL_SIZE,
             CELL_SIZE};
         SDL_RenderFillRect(renderer, &rect);
@@ -60,7 +60,7 @@ void displayTopDownWall(SDL_Renderer *renderer)
 
 void displayTopDownPlayerFOV(SDL_Renderer *renderer)
 {
-    for (int i = player.faced_direction_angle - FOV / 2.0f; i < player.faced_direction_angle + FOV / 2.0f; i += FOV / 16)
+    for (int i = (player.faced_direction_angle + 20.0f) - FOV / 2.0f; i < (player.faced_direction_angle + 20.0f) + FOV / 2.0f; i += FOV / 16)
     {
         float dir_x = cosf(i * (M_PI / 180.0f)) * 600;
         float dir_y = sinf(i * (M_PI / 180.0f)) * 600;
@@ -72,7 +72,7 @@ void displayTopDownPlayerFOV(SDL_Renderer *renderer)
         {
             SDL_SetRenderDrawColor(renderer, 255, 255, 0, 128);
         }
-        SDL_RenderLine(renderer, player.x, player.y, player.x + dir_x, player.y + dir_y);
+        SDL_RenderLine(renderer, player.x + CELL_SIZE / 2.0f, player.y + CELL_SIZE / 2.0f, player.x + dir_x, player.y + dir_y);
     }
 }
 
@@ -80,8 +80,8 @@ void displayTopDownPlayer(SDL_Renderer *renderer)
 {
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
     SDL_FRect rect = (SDL_FRect){
-        player.x - CELL_SIZE / 2.0f,
-        player.y - CELL_SIZE / 2.0f,
+        player.x,
+        player.y,
         CELL_SIZE,
         CELL_SIZE};
     SDL_RenderFillRect(renderer, &rect);

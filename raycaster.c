@@ -5,6 +5,7 @@
 
 #include "top_down_view.h"
 #include "fps_view.h"
+#include "input.h"
 #include "types.h"
 
 #define TOP_DOWN_VIEW 0
@@ -59,62 +60,12 @@ int main()
         while (SDL_PollEvent(&event))
         {
             // INPUT
+
+            done = input_checker(TOP_DOWN_VIEW, event);
+
             if (event.type == SDL_EVENT_QUIT)
             {
                 done = 1;
-            }
-
-            if (TOP_DOWN_VIEW)
-            {
-                if (event.type == SDL_EVENT_KEY_DOWN)
-                {
-                    switch (event.key.key)
-                    {
-                    case SDLK_ESCAPE:
-                        done = 1;
-                        break;
-                    case SDLK_W:
-                        player.x += cosf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                        player.y += sinf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                        break;
-                    case SDLK_S:
-                        player.x -= cosf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                        player.y -= sinf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                        break;
-                    case SDLK_A:
-                        player.faced_direction_angle -= PLAYER_ROTATE_SPEED;
-                        break;
-                    case SDLK_D:
-                        player.faced_direction_angle += PLAYER_ROTATE_SPEED;
-                        break;
-                    }
-                }
-            }
-            else
-            {
-                if (event.type == SDL_EVENT_KEY_DOWN)
-                {
-                    switch (event.key.key)
-                    {
-                    case SDLK_ESCAPE:
-                        done = 1;
-                        break;
-                    case SDLK_W:
-                        player.x += cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                        player.y += sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                        break;
-                    case SDLK_S:
-                        player.x -= cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                        player.y -= sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                        break;
-                    case SDLK_A:
-                        player.faced_direction_angle -= PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
-                        break; 
-                    case SDLK_D: 
-                        player.faced_direction_angle += PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
-                        break;
-                    }
-                }
             }
         }
         SDL_Delay(16); // ~60 FPS
@@ -126,14 +77,7 @@ int main()
         }
 
         SDL_FillSurfaceRect(surface, NULL, 0x000000);
-
-        // for (int i = 0; i < NUM_WALLS; i++)
-        // {
-        //     Wall target_wall = walls[i];
-        //     displayWall(target_wall, surface);
-        // }
         draw_fps_view(surface);
-
         SDL_UpdateWindowSurface(window);
     }
 
