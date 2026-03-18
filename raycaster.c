@@ -27,26 +27,49 @@ void init_walls()
 
 int main()
 {
-    SDL_Init(SDL_INIT_VIDEO);
-
-    SDL_Window *windowFPS = SDL_CreateWindow("FPS View", WIDTH, HEIGHT, SDL_WINDOW_INPUT_FOCUS);;
-    SDL_Window *windowTopDown = SDL_CreateWindow("Top Down View", CELL_SIZE * MAP_WIDTH, CELL_SIZE * MAP_HEIGHT, SDL_WINDOW_BORDERLESS);;
-    SDL_Surface *surfaceFPS = NULL;
-    SDL_Surface *surfaceTopDown = NULL;
-
-    SDL_SetWindowPosition(windowTopDown, 0, 0);
-
-    if (windowTopDown == NULL || windowFPS == NULL)
+    if (!SDL_Init(SDL_INIT_VIDEO))
     {
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not initialize SDL: %s\n", SDL_GetError());
         return 1;
     }
 
-    surfaceFPS = SDL_GetWindowSurface(windowFPS);
-    surfaceTopDown = SDL_GetWindowSurface(windowTopDown);
-    if (surfaceTopDown == NULL || surfaceFPS == NULL)
+    SDL_Window *windowFPS = SDL_CreateWindow("FPS View", WIDTH, HEIGHT, SDL_WINDOW_INPUT_FOCUS);
+    if (windowFPS == NULL)
     {
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not get window surface: %s\n", SDL_GetError());
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create FPS window: %s\n", SDL_GetError());
+        SDL_Quit();
+        return 1;
+    }
+
+    SDL_Window *windowTopDown = SDL_CreateWindow("Top Down View", CELL_SIZE * MAP_WIDTH, CELL_SIZE * MAP_HEIGHT, SDL_WINDOW_BORDERLESS);
+    if (windowTopDown == NULL)
+    {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create TopDown window: %s\n", SDL_GetError());
+        SDL_DestroyWindow(windowFPS);
+        SDL_Quit();
+        return 1;
+    }
+
+    SDL_SetWindowPosition(windowTopDown, 0, 0);
+
+    SDL_Surface *surfaceFPS = SDL_GetWindowSurface(windowFPS);
+    if (surfaceFPS == NULL)
+    {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not get FPS window surface: %s\n", SDL_GetError());
+        SDL_DestroyWindow(windowFPS);
+        SDL_DestroyWindow(windowTopDown);
+        SDL_Quit();
+        return 1;
+    }
+
+    SDL_Surface *surfaceTopDown = SDL_GetWindowSurface(windowTopDown);
+    if (surfaceTopDown == NULL)
+    {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not get TopDown window surface: %s\n", SDL_GetError());
+        SDL_DestroySurface(surfaceFPS);
+        SDL_DestroyWindow(windowFPS);
+        SDL_DestroyWindow(windowTopDown);
+        SDL_Quit();
         return 1;
     }
 
@@ -77,6 +100,8 @@ int main()
         top_down_view(windowTopDown);
     }
 
+    SDL_DestroySurface(surfaceFPS);
+    SDL_DestroySurface(surfaceTopDown);
     SDL_DestroyWindow(windowFPS);
     SDL_DestroyWindow(windowTopDown);
     SDL_Quit();
