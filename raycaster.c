@@ -33,7 +33,7 @@ int main()
         return 1;
     }
 
-    SDL_Window *windowFPS = SDL_CreateWindow("FPS View", WIDTH, HEIGHT, SDL_WINDOW_INPUT_FOCUS);
+    SDL_Window *windowFPS = SDL_CreateWindow("FPS View", WIDTH, HEIGHT, SDL_WINDOW_ALWAYS_ON_TOP);
     if (windowFPS == NULL)
     {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create FPS window: %s\n", SDL_GetError());
