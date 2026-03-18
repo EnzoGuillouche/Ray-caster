@@ -4,21 +4,10 @@
 #include <stdio.h>
 
 #include "top_down_view.h"
+#include "fps_view.h"
 #include "types.h"
 
-#define TOP_DOWN_VIEW 1
-
-#define HEIGHT 800
-#define WIDTH 800
-#define MAP_WIDTH 5
-#define MAP_HEIGHT 5
-
-int map[MAP_HEIGHT][MAP_WIDTH] = {
-    {1, 0, 1, 0, 0},
-    {1, 0, 1, 0, 0},
-    {1, 0, 0, 1, 0},
-    {1, 0, 0, 1, 1},
-    {1, 1, 0, 0, 1}};
+#define TOP_DOWN_VIEW 0
 
 void init_walls()
 {
@@ -29,26 +18,12 @@ void init_walls()
         {
             if (map[y][x] == 1)
             {
-                walls[walls_index].x = x * CELL_SIZE + CELL_SIZE / 2.0f;
-                walls[walls_index].y = y * CELL_SIZE + CELL_SIZE / 2.0f;
+                walls[walls_index].x = x * CELL_SIZE;
+                walls[walls_index].y = y * CELL_SIZE;
                 walls_index++;
             }
         }
     }
-}
-
-void displayWall(float distance, SDL_Surface *surface)
-{
-    SDL_Rect rect = {0 + distance / 2.0f, 0 + distance / 2.0f, WIDTH - 2 * distance, HEIGHT - 2 * distance};
-    SDL_FillSurfaceRect(surface, &rect, 0xFF0000);
-}
-
-float calculateDistanceToWall(Wall wall)
-{
-    float dx = wall.x - player.x;
-    float dy = wall.y - player.y;
-    float distance = sqrtf(dx * dx + dy * dy);
-    return distance;
 }
 
 int main()
@@ -89,30 +64,58 @@ int main()
                 done = 1;
             }
 
-            if (event.type == SDL_EVENT_KEY_DOWN)
+            if (TOP_DOWN_VIEW)
             {
-                switch (event.key.key)
+                if (event.type == SDL_EVENT_KEY_DOWN)
                 {
+                    switch (event.key.key)
+                    {
                     case SDLK_ESCAPE:
                         done = 1;
                         break;
                     case SDLK_W:
-                        player.x += cosf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
-                        player.y += sinf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
+                        player.x += cosf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
+                        player.y += sinf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
                         break;
                     case SDLK_S:
-                        player.x -= cosf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
-                        player.y -= sinf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
+                        player.x -= cosf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
+                        player.y -= sinf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
                         break;
                     case SDLK_A:
-                        player.faced_direction_angle -= 5.0f;
+                        player.faced_direction_angle -= PLAYER_ROTATE_SPEED;
                         break;
                     case SDLK_D:
-                        player.faced_direction_angle += 5.0f;
+                        player.faced_direction_angle += PLAYER_ROTATE_SPEED;
                         break;
+                    }
                 }
             }
-            
+            else
+            {
+                if (event.type == SDL_EVENT_KEY_DOWN)
+                {
+                    switch (event.key.key)
+                    {
+                    case SDLK_ESCAPE:
+                        done = 1;
+                        break;
+                    case SDLK_W:
+                        player.x += cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+                        player.y += sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+                        break;
+                    case SDLK_S:
+                        player.x -= cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+                        player.y -= sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+                        break;
+                    case SDLK_A:
+                        player.faced_direction_angle -= PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
+                        break; 
+                    case SDLK_D: 
+                        player.faced_direction_angle += PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
+                        break;
+                    }
+                }
+            }
         }
         SDL_Delay(16); // ~60 FPS
 
@@ -122,12 +125,15 @@ int main()
             continue;
         }
 
-        Wall target_wall = walls[1];
-        // Wall target_wall = walls[3];
-        float distance = calculateDistanceToWall(target_wall);
-
         SDL_FillSurfaceRect(surface, NULL, 0x000000);
-        displayWall(distance, surface);
+
+        // for (int i = 0; i < NUM_WALLS; i++)
+        // {
+        //     Wall target_wall = walls[i];
+        //     displayWall(target_wall, surface);
+        // }
+        draw_fps_view(surface);
+
         SDL_UpdateWindowSurface(window);
     }
 
