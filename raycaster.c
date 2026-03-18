@@ -83,10 +83,36 @@ int main()
 
         while (SDL_PollEvent(&event))
         {
-            if (event.type == SDL_EVENT_QUIT || (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE))
+            // INPUT
+            if (event.type == SDL_EVENT_QUIT)
             {
                 done = 1;
             }
+
+            if (event.type == SDL_EVENT_KEY_DOWN)
+            {
+                switch (event.key.key)
+                {
+                    case SDLK_ESCAPE:
+                        done = 1;
+                        break;
+                    case SDLK_W:
+                        player.x += cosf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
+                        player.y += sinf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
+                        break;
+                    case SDLK_S:
+                        player.x -= cosf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
+                        player.y -= sinf(player.faced_direction_angle * (M_PI / 180.0f)) * 5.0f;
+                        break;
+                    case SDLK_A:
+                        player.faced_direction_angle -= 5.0f;
+                        break;
+                    case SDLK_D:
+                        player.faced_direction_angle += 5.0f;
+                        break;
+                }
+            }
+            
         }
         SDL_Delay(16); // ~60 FPS
 
