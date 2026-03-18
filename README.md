@@ -3,10 +3,12 @@
 Here is a program to deal with ray-casting in C.
 _Tested on MacOS_
 
+<img height="500" src="https://github.com/user-attachments/assets/6987831d-886a-44f5-bca3-e3ee9295eb16" />
+
 Using this ray-caster, you'll see :
 
 - Multi-window handling
-- A 3D map, rendered from a 2D source map
+- A fully-naviguable 3D map, rendered from a 2D source map
 - A representation of the 2D source map as a minimap
 
 ## How to use this perfect ray-caster
