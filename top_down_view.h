@@ -60,7 +60,7 @@ void displayTopDownWall(SDL_Renderer *renderer)
 
 void displayTopDownPlayerFOV(SDL_Renderer *renderer)
 {
-    for (int i = (player.faced_direction_angle + 20.0f) - FOV / 2.0f; i < (player.faced_direction_angle + 20.0f) + FOV / 2.0f; i += FOV / 16)
+    for (int i = player.faced_direction_angle_top_down_view - FOV / 2.0f; i < player.faced_direction_angle_top_down_view + FOV / 2.0f; i += FOV / 16)
     {
         float dir_x = cosf(i * (M_PI / 180.0f)) * 600;
         float dir_y = sinf(i * (M_PI / 180.0f)) * 600;

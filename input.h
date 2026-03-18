@@ -18,59 +18,38 @@ void prevent_player_from_getting_oob()
         player.y = MAP_HEIGHT * CELL_SIZE - CELL_SIZE;
 }
 
-bool input_checker(int TOP_DOWN_VIEW, SDL_Event event)
+bool input_checker(SDL_Event event, int *numkeys)
 {
+    SDL_PumpEvents();
+    const bool *key_states = SDL_GetKeyboardState(numkeys);
 
-    if (TOP_DOWN_VIEW)
+    if (event.type == SDL_EVENT_KEY_DOWN)
     {
-        if (event.type == SDL_EVENT_KEY_DOWN)
+        if (event.key.key == SDLK_ESCAPE)
+            return true;
+        
+        if (key_states[SDL_SCANCODE_W])
         {
-            switch (event.key.key)
-            {
-            case SDLK_ESCAPE:
-                return true;
-            case SDLK_W:
-                player.x += cosf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                player.y += sinf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                break;
-            case SDLK_S:
-                player.x -= cosf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                player.y -= sinf(player.faced_direction_angle * (M_PI / 180.0f)) * PLAYER_MOVE_SPEED;
-                break;
-            case SDLK_A:
-                player.faced_direction_angle -= PLAYER_ROTATE_SPEED;
-                break;
-            case SDLK_D:
-                player.faced_direction_angle += PLAYER_ROTATE_SPEED;
-                break;
-            }
+            player.x += cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+            player.y += sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+        }
+        if (key_states[SDL_SCANCODE_S])
+        {
+            player.x -= cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+            player.y -= sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
+        }
+        if (key_states[SDL_SCANCODE_A]) 
+        {
+            player.faced_direction_angle -= PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
+            player.faced_direction_angle_top_down_view -= PLAYER_ROTATE_SPEED;
+        }
+        if (key_states[SDL_SCANCODE_D])
+        {
+            player.faced_direction_angle += PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
+            player.faced_direction_angle_top_down_view += PLAYER_ROTATE_SPEED;
         }
     }
-    else
-    {
-        if (event.type == SDL_EVENT_KEY_DOWN)
-        {
-            switch (event.key.key)
-            {
-            case SDLK_ESCAPE:
-                return true;
-            case SDLK_W:
-                player.x += cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                player.y += sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                break;
-            case SDLK_S:
-                player.x -= cosf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                player.y -= sinf(player.faced_direction_angle) * PLAYER_MOVE_SPEED;
-                break;
-            case SDLK_A:
-                player.faced_direction_angle -= PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
-                break;
-            case SDLK_D:
-                player.faced_direction_angle += PLAYER_ROTATE_SPEED * (M_PI / 180.0f);
-                break;
-            }
-        }
-    }
+
     prevent_player_from_getting_oob();
     return false;
 }

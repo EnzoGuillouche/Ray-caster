@@ -8,8 +8,6 @@
 #include "input.h"
 #include "types.h"
 
-#define TOP_DOWN_VIEW 0
-
 void init_walls()
 {
     int walls_index = 0;
@@ -17,7 +15,7 @@ void init_walls()
     {
         for (int x = 0; x < MAP_WIDTH; x++)
         {
-            if (map[y][x] == 1)
+            if (map[y][x] != 0)
             {
                 walls[walls_index].x = x * CELL_SIZE;
                 walls[walls_index].y = y * CELL_SIZE;
@@ -29,22 +27,24 @@ void init_walls()
 
 int main()
 {
-
-    SDL_Window *window = NULL;
-    SDL_Surface *surface = NULL;
-
     SDL_Init(SDL_INIT_VIDEO);
 
-    window = SDL_CreateWindow("Raycaster", WIDTH, HEIGHT, 0);
+    SDL_Window *windowFPS = SDL_CreateWindow("FPS View", WIDTH, HEIGHT, SDL_WINDOW_INPUT_FOCUS);;
+    SDL_Window *windowTopDown = SDL_CreateWindow("Top Down View", CELL_SIZE * MAP_WIDTH, CELL_SIZE * MAP_HEIGHT, SDL_WINDOW_BORDERLESS);;
+    SDL_Surface *surfaceFPS = NULL;
+    SDL_Surface *surfaceTopDown = NULL;
 
-    if (window == NULL)
+    SDL_SetWindowPosition(windowTopDown, 0, 0);
+
+    if (windowTopDown == NULL || windowFPS == NULL)
     {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
         return 1;
     }
 
-    surface = SDL_GetWindowSurface(window);
-    if (surface == NULL)
+    surfaceFPS = SDL_GetWindowSurface(windowFPS);
+    surfaceTopDown = SDL_GetWindowSurface(windowTopDown);
+    if (surfaceTopDown == NULL || surfaceFPS == NULL)
     {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not get window surface: %s\n", SDL_GetError());
         return 1;
@@ -60,8 +60,8 @@ int main()
         while (SDL_PollEvent(&event))
         {
             // INPUT
-
-            done = input_checker(TOP_DOWN_VIEW, event);
+            int numkeys = 0;
+            done = input_checker(event, &numkeys);
 
             if (event.type == SDL_EVENT_QUIT)
             {
@@ -70,18 +70,15 @@ int main()
         }
         SDL_Delay(16); // ~60 FPS
 
-        if (TOP_DOWN_VIEW)
-        {
-            top_down_view(window);
-            continue;
-        }
+        SDL_FillSurfaceRect(surfaceFPS, NULL, 0x000000);
+        draw_fps_view(surfaceFPS);
+        SDL_UpdateWindowSurface(windowFPS);
 
-        SDL_FillSurfaceRect(surface, NULL, 0x000000);
-        draw_fps_view(surface);
-        SDL_UpdateWindowSurface(window);
+        top_down_view(windowTopDown);
     }
 
-    SDL_DestroyWindow(window);
+    SDL_DestroyWindow(windowFPS);
+    SDL_DestroyWindow(windowTopDown);
     SDL_Quit();
     return 0;
 }
