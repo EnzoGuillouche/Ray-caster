@@ -3,13 +3,13 @@
 #include <math.h>
 #include <stdio.h>
 
+int DEBUG = 0;
+
 #include "debug.h"
 #include "top_down_view.h"
 #include "fps_view.h"
 #include "input.h"
 #include "types.h"
-
-int DEBUG = 0;
 
 void init_walls()
 {
@@ -108,18 +108,13 @@ int main(int argc, char *argv[])
                 done = 1;
             }
         }
-        SDL_Delay(16); // ~60 FPS
+        SDL_Delay(8); // ~60 FPS
 
         SDL_FillSurfaceRect(surfaceFPS, NULL, 0x000000);
         draw_fps_view(surfaceFPS);
         SDL_UpdateWindowSurface(windowFPS);
 
         top_down_view(windowTopDown);
-
-        if (DEBUG)
-        {
-            debug_print_fps_view_info();
-        }
     }
 
     SDL_DestroySurface(surfaceFPS);

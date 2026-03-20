@@ -98,5 +98,8 @@ void top_down_view(SDL_Window *window)
     displayTopDownPlayer(renderer);
     displayTopDownPlayerFOV(renderer);
 
+    if (DEBUG)
+        debug_print_fps_info(renderer);
+
     SDL_RenderPresent(renderer);
 }
