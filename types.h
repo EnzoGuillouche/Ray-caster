@@ -23,4 +23,4 @@ typedef struct Wall
     float x, y;
 } Wall;
 
-Wall walls[NUM_WALLS];
+Wall walls[MAP_WIDTH * MAP_HEIGHT]; // worst case scenario

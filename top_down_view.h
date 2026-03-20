@@ -62,8 +62,8 @@ void displayTopDownPlayerFOV(SDL_Renderer *renderer)
 {
     for (int i = player.faced_direction_angle_top_down_view - FOV / 2.0f; i < player.faced_direction_angle_top_down_view + FOV / 2.0f; i += FOV / 16)
     {
-        float dir_x = cosf(i * (M_PI / 180.0f)) * 600;
-        float dir_y = sinf(i * (M_PI / 180.0f)) * 600;
+        float dir_x = cosf(i * (M_PI / 180.0f)) * 150;
+        float dir_y = sinf(i * (M_PI / 180.0f)) * 150;
         if (detectWall(player.x + dir_x, player.y + dir_y))
         {
             SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
@@ -80,10 +80,10 @@ void displayTopDownPlayer(SDL_Renderer *renderer)
 {
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
     SDL_FRect rect = (SDL_FRect){
-        player.x,
-        player.y,
-        CELL_SIZE,
-        CELL_SIZE};
+        player.x + CELL_SIZE/4.0f + CELL_SIZE/8.0f,
+        player.y + CELL_SIZE/4.0f + CELL_SIZE/8.0f,
+        CELL_SIZE/4.0f,
+        CELL_SIZE/4.0f};
     SDL_RenderFillRect(renderer, &rect);
 }
 

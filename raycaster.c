@@ -27,6 +27,8 @@ void init_walls()
         }
     }
 
+    NUM_WALLS = walls_index;
+
     if (DEBUG)
     {
         debug_print_map();
