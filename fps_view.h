@@ -6,16 +6,16 @@
 
 #include "types.h"
 
-#define HEIGHT 800
-#define WIDTH 800
+int HEIGHT = 800;
+int WIDTH = 800;
 
 void draw_fps_view(SDL_Surface *surface)
 {
     float fov_rad = FOV * (M_PI / 180.0f);
-    
-    for (int x = 0; x < WIDTH; x++)
+
+    for (float x = 0; x < WIDTH; x++)
     {
-        float rayAngle = player.faced_direction_angle - (fov_rad / 2.0f) + ((float)x / WIDTH) * fov_rad;
+        float rayAngle = player.faced_direction_angle - (fov_rad / 2.0f) + (x / WIDTH) * fov_rad;
 
         float rayDirX = cosf(rayAngle);
         float rayDirY = sinf(rayAngle);
@@ -25,7 +25,7 @@ void draw_fps_view(SDL_Surface *surface)
 
         while (!hit && distance < 1000.0f)
         {
-            distance += 1.0f;
+            distance += 0.1f;
 
             float testX = player.x + CELL_SIZE / 2.0f + rayDirX * distance;
             float testY = player.y + CELL_SIZE / 2.0f + rayDirY * distance;
@@ -42,6 +42,11 @@ void draw_fps_view(SDL_Surface *surface)
             {
                 hit = 1;
             }
+        }
+
+        if (distance >= 1000.0f) // prevent rendering of distant walls (which dont actually exist, but yes)
+        {
+            continue;
         }
 
         float angleDiff = rayAngle - player.faced_direction_angle;
