@@ -14,8 +14,8 @@ typedef struct Player
 } Player;
 
 Player player = {
-    1.0f * CELL_SIZE + CELL_SIZE / 2.0f,
-    2.0f * CELL_SIZE + CELL_SIZE / 2.0f,
+    CELL_SIZE,
+    CELL_SIZE,
     45.0f, 65.0f};
 
 typedef struct Wall

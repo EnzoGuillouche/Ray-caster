@@ -4,6 +4,8 @@
 #include <SDL3/SDL_main.h>
 #include <stdlib.h>
 
+int DEBUG = 0;
+
 #include "types.h"
 
 void debug_print_player_info(Player *player)

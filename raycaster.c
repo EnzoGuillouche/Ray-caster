@@ -3,8 +3,6 @@
 #include <math.h>
 #include <stdio.h>
 
-int DEBUG = 0;
-
 #include "debug.h"
 #include "top_down_view.h"
 #include "fps_view.h"
@@ -26,8 +24,6 @@ void init_walls()
             }
         }
     }
-
-    NUM_WALLS = walls_index;
 
     if (DEBUG)
     {
@@ -60,7 +56,7 @@ int main(int argc, char *argv[])
     SDL_MaximizeWindow(windowFPS);
     SDL_GetWindowSize(windowFPS, &WIDTH, &HEIGHT);
 
-    SDL_Window *windowTopDown = SDL_CreateWindow("Top Down View", CELL_SIZE * MAP_WIDTH, CELL_SIZE * MAP_HEIGHT, SDL_WINDOW_ALWAYS_ON_TOP | SDL_WINDOW_BORDERLESS);
+    SDL_Window *windowTopDown = SDL_CreateWindow("Top Down View", MINIMAP_SIZE, MINIMAP_SIZE, SDL_WINDOW_ALWAYS_ON_TOP | SDL_WINDOW_BORDERLESS | SDL_WINDOW_RESIZABLE);
     if (windowTopDown == NULL)
     {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create minimap window: %s\n", SDL_GetError());
@@ -68,7 +64,6 @@ int main(int argc, char *argv[])
         SDL_Quit();
         return 1;
     }
-
     SDL_SetWindowPosition(windowTopDown, 0, 0);
 
     SDL_Surface *surfaceFPS = SDL_GetWindowSurface(windowFPS);
