@@ -3,7 +3,8 @@
 Here is a program to deal with ray-casting in C.
 _Tested on MacOS_
 
-<img height="500" src="https://github.com/user-attachments/assets/6987831d-886a-44f5-bca3-e3ee9295eb16" />
+<img height="550" src="https://github.com/user-attachments/assets/12dff854-ee51-4e98-9429-e95d9ec77163" />
+<img height="550" src="https://github.com/user-attachments/assets/1d58153a-5d4b-4a44-adb9-6d42f06e90eb" />
 
 Using this ray-caster, you'll see :
 
