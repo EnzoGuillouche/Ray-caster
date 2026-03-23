@@ -16,7 +16,7 @@ int MINIMAP_OFFSET_Y = 0;
 
 void displayTopDownPlayerFOV(SDL_Renderer *renderer)
 {
-    for (int i = player.faced_direction_angle_top_down_view - FOV / 2.0f; i < player.faced_direction_angle_top_down_view + FOV / 2.0f; i += FOV / 16)
+    for (int i = player.faced_direction_angle_top_down_view - FOV / 2.0f; i < player.faced_direction_angle_top_down_view + FOV / 2.0f; i += FOV / 64)
     {
         float dir_x = cosf(i * (M_PI / 180.0f)) * 75;
         float dir_y = sinf(i * (M_PI / 180.0f)) * 75;
@@ -83,12 +83,11 @@ void displayTopDownWall(SDL_Renderer *renderer)
 void displayTopDownPlayer(SDL_Renderer *renderer)
 {
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
-    int i = CELL_SIZE / 4.0f;
     SDL_FRect rect = (SDL_FRect){
-        player.x + i + i / 2 - MINIMAP_OFFSET_X * CELL_SIZE,
-        player.y + i + i / 2 - MINIMAP_OFFSET_Y * CELL_SIZE,
-        i,
-        i};
+        player.x + PLAYER_WIDTH + PLAYER_WIDTH / 2 - MINIMAP_OFFSET_X * CELL_SIZE,
+        player.y + PLAYER_WIDTH + PLAYER_WIDTH / 2 - MINIMAP_OFFSET_Y * CELL_SIZE,
+        PLAYER_WIDTH,
+        PLAYER_WIDTH};
     SDL_RenderFillRect(renderer, &rect);
 }
 
