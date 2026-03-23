@@ -1,11 +1,13 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include <stdlib.h>
 #include <stdbool.h>
 #include <math.h>
 
 #define MINIMAP_CELL_SIZE 4
-#define MINIMAP_SIZE MINIMAP_CELL_SIZE * CELL_SIZE
+#define MINIMAP_SIZE MINIMAP_CELL_SIZE *CELL_SIZE
+#define MINIMAP_RESIZING_DETECTION 2
 
 int MINIMAP_OFFSET_X = 0;
 int MINIMAP_OFFSET_Y = 0;
@@ -29,13 +31,13 @@ void displayTopDownPlayerFOV(SDL_Renderer *renderer)
 
 void redimensionMinimap()
 {
-    if (player.x - MINIMAP_OFFSET_X * CELL_SIZE > CELL_SIZE * (MINIMAP_CELL_SIZE - 1))
+    if (player.x - MINIMAP_OFFSET_X * CELL_SIZE > CELL_SIZE * (MINIMAP_CELL_SIZE - MINIMAP_RESIZING_DETECTION))
         MINIMAP_OFFSET_X++;
-    else if (player.x - MINIMAP_OFFSET_X * CELL_SIZE < CELL_SIZE / 2)
+    else if (player.x - MINIMAP_OFFSET_X * CELL_SIZE < (CELL_SIZE * MINIMAP_RESIZING_DETECTION) / 2)
         MINIMAP_OFFSET_X--;
-    if (player.y - MINIMAP_OFFSET_Y * CELL_SIZE > CELL_SIZE * (MINIMAP_CELL_SIZE - 1))
+    if (player.y - MINIMAP_OFFSET_Y * CELL_SIZE > CELL_SIZE * (MINIMAP_CELL_SIZE - MINIMAP_RESIZING_DETECTION))
         MINIMAP_OFFSET_Y++;
-    else if (player.y - MINIMAP_OFFSET_Y * CELL_SIZE < CELL_SIZE / 2)
+    else if (player.y - MINIMAP_OFFSET_Y * CELL_SIZE < (CELL_SIZE * MINIMAP_RESIZING_DETECTION) / 2)
         MINIMAP_OFFSET_Y--;
 
     // boudaries
@@ -52,7 +54,6 @@ void redimensionMinimap()
 void displayTopDownWall(SDL_Renderer *renderer)
 {
     redimensionMinimap();
-    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
     for (int i = 0; i < NUM_WALLS; i++)
     {
         // Check if wall is within minimap boundaries
@@ -69,6 +70,11 @@ void displayTopDownWall(SDL_Renderer *renderer)
                 walls[i].y - MINIMAP_OFFSET_Y * CELL_SIZE,
                 CELL_SIZE,
                 CELL_SIZE};
+
+            Uint8 r = walls[i].color >> 16;
+            Uint8 g = walls[i].color >> 8;
+            Uint8 b = walls[i].color;
+            SDL_SetRenderDrawColor(renderer, r, g, b, 0xFF);
             SDL_RenderFillRect(renderer, &rect);
         }
     }

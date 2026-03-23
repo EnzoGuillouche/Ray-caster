@@ -21,6 +21,7 @@ Player player = {
 typedef struct Wall
 {
     float x, y;
+    Uint32 color;
 } Wall;
 
 Wall walls[MAP_WIDTH * MAP_HEIGHT]; // worst case scenario

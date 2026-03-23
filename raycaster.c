@@ -20,6 +20,7 @@ void init_walls()
             {
                 walls[walls_index].x = x * CELL_SIZE;
                 walls[walls_index].y = y * CELL_SIZE;
+                walls[walls_index].color = map_colors[map[y][x]-1];
                 walls_index++;
             }
         }

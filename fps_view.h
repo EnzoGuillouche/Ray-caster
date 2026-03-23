@@ -38,9 +38,9 @@ void draw_fps_view(SDL_Surface *surface)
                 hit = 1;
                 distance = 1000.0f;
             }
-            else if (map[mapY][mapX] == 1)
+            else if (map[mapY][mapX] != 0)
             {
-                hit = 1;
+                hit = map[mapY][mapX];
             }
         }
 
@@ -61,6 +61,6 @@ void draw_fps_view(SDL_Surface *surface)
             1,
             wall_height};
 
-        SDL_FillSurfaceRect(surface, &column, 0x0000FF);
+        SDL_FillSurfaceRect(surface, &column, map_colors[hit - 1]);
     }
 }
